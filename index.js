@@ -1,0 +1,69 @@
+const contactForm = document.querySelector(".contact-form");
+if (contactForm) {
+    const validatedFields = contactForm.querySelectorAll("input, textarea");
+
+    function updateFieldError(field) {
+        const errorMessage = document.getElementById(`${field.id}-error`);
+        let message = "";
+
+        if (field.validity.valueMissing) {
+            message = field.id === "email"
+                ? "Please enter your email address."
+                : "Please enter your phone number.";
+        } else if (field.validity.typeMismatch) {
+            message = "Enter a valid email address.";
+        } else if (field.validity.patternMismatch) {
+            message = "Enter a phone number in this format: 518-000-0000.";
+        } else if (field.validity.tooShort) {
+            message = `Enter at least ${field.minLength} characters.`;
+        } else if (field.validity.tooLong) {
+            message = `Enter no more than ${field.maxLength} characters.`;
+        } else if (field.validity.badInput) {
+            message = "Enter a valid date.";
+        }
+
+        if (errorMessage) {
+            errorMessage.textContent = message;
+            errorMessage.hidden = !message;
+        }
+        field.setAttribute("aria-invalid", String(Boolean(message)));
+    }
+
+    validatedFields.forEach((field) => {
+        field.addEventListener("invalid", () => updateFieldError(field));
+        field.addEventListener("input", () => {
+            if (field.getAttribute("aria-invalid") === "true") {
+                updateFieldError(field);
+            }
+        });
+        field.addEventListener("change", () => {
+            if (field.getAttribute("aria-invalid") === "true") {
+                updateFieldError(field);
+            }
+        });
+    });
+
+    contactForm.addEventListener("reset", () => {
+        validatedFields.forEach((field) => {
+            const errorMessage = document.getElementById(`${field.id}-error`);
+            if (errorMessage) {
+                errorMessage.textContent = "";
+                errorMessage.hidden = true;
+            }
+            field.setAttribute("aria-invalid", "false");
+        });
+    });
+}
+
+const navToggle = document.querySelector(".nav-toggle");
+const navMenu = document.querySelector("nav ul");
+
+if (navToggle && navMenu) {
+    navToggle.addEventListener("click", () => {
+        const isOpen = navMenu.classList.toggle("is-open");
+        navToggle.setAttribute("aria-expanded", String(isOpen));
+        navToggle.textContent = isOpen ? "✕ Close" : "☰ Menu";
+    });
+}
+
+

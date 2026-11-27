@@ -26,7 +26,7 @@ Due to me running my project through Wave From the previous assignment I only ha
 
 <!-- javascript -->
 
-been practicing so i addedin to listen for user actions
+been practicing so i added in to listen for user actions
 check validity and update error messeges
 update accesibility status
 and claer errors on form reset
@@ -43,3 +43,8 @@ also added arias for accesisibility
 <!-- wcag errors -->
 
 i was getting normal text error due to a  white or off-white background being to simalar in color hidding from user
+
+
+• Safe cross-page execution: Both if (contactForm) and if (navToggle && navMenu) prevent null errors on pages that don't include the contact form (such as index.html and projects.html).
+• Deliverable 1 (DOM Interaction): Uses querySelector + addEventListener on .nav-toggle to toggle .is-open on nav ul, visibly updating the page and aria-expanded state without reloading.
+• Deliverable 2 (Form Validation): Prevents empty required submissions via the native invalid event, renders accessible error messages in the DOM instead of alert(), and clears them dynamically on input and change.

@@ -13,14 +13,18 @@
 <body>
 
     <header>
-        <nav>
-            <ul>
-                <li><a href="index.html"><strong>Home</strong></a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="about.html">About &amp; Contact</a></li>
-            </ul>
-        </nav>
-    </header>
+    <nav>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list">
+            ☰ Menu
+        </button>
+        <ul class="nav-list" id="nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="projects.html"><strong>Projects</strong></a></li>
+            <li><a href="about.html">About &amp; Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
     
     <h1 id="main-title">About &amp; Contact</h1>
     
@@ -38,12 +42,12 @@
         </ul>
     </div> 
     <section class="container">
-        <div class="item item1">1</div>
-        <div class="item item2">2</div>
-        <div class="item item3">3</div>
-        <div class="item item4">4</div>
-        <div class="item item5">5</div>
-        <div class="item item6">6</div>
+        <div id="dbox" class="item item1">1</div>
+        <div id="dbox" class="item item2">2</div>
+        <div id="dbox" class="item item3">3</div>
+        <div id="dbox" class="item item4">4</div>
+        <div id="dbox" class="item item5">5</div>
+        <div id="dbox" class="item item6">6</div>
     </section> 
     <footer>
         <div class="form">
@@ -78,55 +82,6 @@
         <a href="naz.pdf" aria-label="Open wireframe PDF">wireframe</a>
         <a href="projects.html" aria-label="Next page">&gt;</a>
     </div>
-    <script>
-        const contactForm = document.querySelector(".contact-form");
-        const validatedFields = contactForm.querySelectorAll("input, textarea");
-
-        function updateFieldError(field) {
-            const errorMessage = document.getElementById(`${field.id}-error`);
-            let message = "";
-
-            if (field.validity.valueMissing) {
-                message = "Please enter your " + (field.id === "email" ? "email address." : "phone number.");
-            } else if (field.validity.typeMismatch) {
-                message = "Enter a valid email address.";
-            } else if (field.validity.patternMismatch) {
-                message = "Enter a phone number in this format: 518-000-0000.";
-            } else if (field.validity.tooShort) {
-                message = `Enter at least ${field.minLength} characters.`;
-            } else if (field.validity.tooLong) {
-                message = `Enter no more than ${field.maxLength} characters.`;
-            } else if (field.validity.badInput) {
-                message = "Enter a valid date.";
-            }
-
-            errorMessage.textContent = message;
-            errorMessage.hidden = !message;
-            field.setAttribute("aria-invalid", String(Boolean(message)));
-        }
-
-        validatedFields.forEach((field) => {
-            field.addEventListener("invalid", () => updateFieldError(field));
-            field.addEventListener("input", () => {
-                if (field.getAttribute("aria-invalid") === "true") {
-                    updateFieldError(field);
-                }
-            });
-            field.addEventListener("change", () => {
-                if (field.getAttribute("aria-invalid") === "true") {
-                    updateFieldError(field);
-                }
-            });
-        });
-
-        contactForm.addEventListener("reset", () => {
-            validatedFields.forEach((field) => {
-                const errorMessage = document.getElementById(`${field.id}-error`);
-                errorMessage.textContent = "";
-                errorMessage.hidden = true;
-                field.setAttribute("aria-invalid", "false");
-            });
-        });
-    </script>
+    <script src="index.js"></script>
 </body>
 </html>
