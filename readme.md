@@ -48,3 +48,21 @@ i was getting normal text error due to a  white or off-white background being to
 • Safe cross-page execution: Both if (contactForm) and if (navToggle && navMenu) prevent null errors on pages that don't include the contact form (such as index.html and projects.html).
 • Deliverable 1 (DOM Interaction): Uses querySelector + addEventListener on .nav-toggle to toggle .is-open on nav ul, visibly updating the page and aria-expanded state without reloading.
 • Deliverable 2 (Form Validation): Prevents empty required submissions via the native invalid event, renders accessible error messages in the DOM instead of alert(), and clears them dynamically on input and change.
+
+At least two complete HTML pages with real content (not just placeholder text)
+
+
+
+CSS styling applied — responsive on mobile and desktop
+
+
+
+Passes a basic WAVE check — aim for zero errors
+
+
+
+At least one JavaScript interaction that works
+
+
+
+Deployed and live on GitHub Pages

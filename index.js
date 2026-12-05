@@ -66,4 +66,36 @@ if (navToggle && navMenu) {
     });
 }
 
+const mytext = document.getElementById("mytext");
+const mysubmit = document.getElementById("sub");
+const result = document.getElementById("resultelm");
+let age;
 
+if (mysubmit && mytext && result) {
+    mysubmit.onclick = function () {
+        age = mytext.value;
+        age = Number(age);
+
+        if (age >= 80) {
+            result.textContent = `you are TOO OLD`;
+        } else if (age == 0) {
+            result.textContent = `you cant enter, born alert`;
+        } else if (age >= 18) {
+            result.textContent = `you may enter`;
+        } else if (age < 0) {
+            result.textContent = `your age can be below 0`;
+        } else {
+            result.textContent = `you must be 18+ to enter this site`;
+        }
+    };
+}
+
+const nmaput = document.getElementById("inputna");
+const welcomeParagraph = document.getElementById("inputpar");
+
+if (nmaput && welcomeParagraph) {
+    nmaput.addEventListener("input", () => {
+        const name = nmaput.value.trim();
+        welcomeParagraph.textContent = name ? `You're welcome ${name}` : "";
+    });
+}

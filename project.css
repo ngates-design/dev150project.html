@@ -41,9 +41,9 @@ h2 {
 }
 
 img {
-    position: sticky;
+    /* position: absolute;
     top: 0;
-    bottom: 0;
+    bottom: 0; */
     max-width: 100%;
     height: auto;
     display: block;
@@ -63,9 +63,16 @@ img {
     border-bottom: 3px solid var(--accent-orange); 
 }
 
+#mainc {
+   justify-self: center;
+   align-items: center;
+}
+
 /* CLASS SELECTOR (3/3) */
 .profile-card {
     display: flex;
+    justify-content: center;
+    align-items: center;
     flex-direction: column;
     width: 100%; /* FIXED: Adjusted width to a more standard size for better readability */
     font-family: var(--font-body);
@@ -75,7 +82,7 @@ img {
     border: 2px solid var(--primary-teal);
     border-radius: 8px;        
     padding: 24px;             
-    margin: 16px auto;         
+    margin: 16px auto;  
 }
 
 /* Ensure headings inside the dark profile card are readable */
@@ -212,6 +219,11 @@ footer {
     min-width: 0;
 }
 
+#inputpar{
+    color: red;
+    font-size: large;
+}
+
 .contact-form input,
 .contact-form textarea {
     box-sizing: border-box;
@@ -249,6 +261,41 @@ footer {
 .contact-form button:focus-visible {
     outline: 3px solid #ffffff;
     outline-offset: 2px;
+}
+
+#resultelm{
+    display: block;
+    justify-self: center;
+    color: red;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#sub:hover{
+    background-color: #d4b47bcf;
+    color: black;
+    cursor: pointer;
+    box-shadow: 0px 0px 10px 1px #d4b47bcf;
+    position: relative;
+    right: 3px;
+}
+
+#sub:active{
+    position: relative;
+    right: 0;
+}
+
+#con{
+    align-items: center;
+    display: block;
+    justify-self: center;
+    border: 1px solid black;
+    justify-items: center;
+    margin-top: 1rem;
+    height: 10rem;
+    width: 30rem;
+    padding: 1rem;
+    background: linear-gradient(180deg, aqua, rgb(210, 143, 62) )
 }
 
 /* ==========================================================================
