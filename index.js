@@ -96,6 +96,6 @@ const welcomeParagraph = document.getElementById("inputpar");
 if (nmaput && welcomeParagraph) {
     nmaput.addEventListener("input", () => {
         const name = nmaput.value.trim();
-        welcomeParagraph.textContent = name ? `You're welcome ${name}` : "";
+        welcomeParagraph.textContent = name ? `Welcome ${name} to my page `  : "";
     });
 }

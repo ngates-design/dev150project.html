@@ -146,6 +146,23 @@ nav a:hover {
     color: var(--accent-orange);
 }
 
+.cta-button,
+.profile-card a {
+    color: var(--accent-orange);
+    font-weight: 700;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+.cta-button:hover,
+.cta-button:focus-visible,
+.profile-card a:hover,
+.profile-card a:focus-visible {
+    color: #ffffff;
+    outline: 3px solid var(--accent-orange);
+    outline-offset: 3px;
+}
+
 /* --- Mobile Navigation Toggle below Tablet Viewports (matches your 767px breakpoint) --- */
 @media (max-width: 767px) {
     .nav-toggle {
@@ -220,7 +237,7 @@ footer {
 }
 
 #inputpar{
-    color: red;
+    color: rgb(250, 250, 250);
     font-size: large;
 }
 
@@ -266,7 +283,7 @@ footer {
 #resultelm{
     display: block;
     justify-self: center;
-    color: red;
+    color: #7a0019;
     font-size: 20px;
     font-weight: bold;
 }
@@ -292,9 +309,11 @@ footer {
     border: 1px solid black;
     justify-items: center;
     margin-top: 1rem;
-    height: 10rem;
-    width: 30rem;
+    min-height: 10rem;
+    width: 100%;
+    max-width: 30rem;
     padding: 1rem;
+    box-sizing: border-box;
     background: linear-gradient(180deg, aqua, rgb(210, 143, 62) )
 }
 
