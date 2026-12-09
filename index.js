@@ -76,7 +76,7 @@ if (mysubmit && mytext && result) {
         age = mytext.value;
         age = Number(age);
 
-        if (age >= 80) {
+        if (age >= 40) {
             result.textContent = `you are TOO OLD`;
         } else if (age == 0) {
             result.textContent = `you cant enter, born alert`;
