@@ -19,13 +19,30 @@
    ========================================================================== */
 
 /* TYPE SELECTOR (1/3) */
+* {
+    box-sizing: border-box;
+}
+
 body {
+    background-image: url(back.jpg);
+    background-size: contain;
     font-family: var(--font-body);
     background-color: var(--bg-main);
     color: var(--text-on-main);
     margin: 0;
     padding: 16px; /* Spacing System: Multiple of 8px */
     line-height: 1.5;
+    text-align: center;
+}
+
+header,
+main,
+footer,
+.pag {
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 p {
@@ -40,16 +57,7 @@ h2 {
     font-weight: bold; 
 }
 
-img {
-    /* position: absolute;
-    top: 0;
-    bottom: 0; */
-    max-width: 100%;
-    height: auto;
-    display: block;
-    margin: 24px auto; 
-    clip-path: circle(50%);
-}
+
 
 /* ID SELECTOR (2/3) */
 #main-title {
@@ -60,12 +68,12 @@ img {
     font-size: 24px;
     margin: 32px auto;    
     padding-bottom: 16px; 
-    border-bottom: 3px solid var(--accent-orange); 
+    border-bottom: 3px solid hotpink; 
+    border-radius: 90em;
 }
 
 #mainc {
-   justify-self: center;
-   align-items: center;
+    margin: 0 auto;
 }
 
 /* CLASS SELECTOR (3/3) */
@@ -83,6 +91,7 @@ img {
     border-radius: 8px;        
     padding: 24px;             
     margin: 16px auto;  
+    text-align: center;
 }
 
 /* Ensure headings inside the dark profile card are readable */
@@ -187,13 +196,18 @@ nav a:hover {
 /* GRID LAYOUT (Requirement: Multi-column structure) */
 .container {
     display: grid;
-    width: 100%; 
+    width: 100%;
+    max-width: 1000px;
     grid-template-columns: repeat(1, minmax(0, 1fr)); /* 1 Column Default for 320px Mobile viewport */
     grid-gap: 16px; 
-    margin: 16px 0;
+    margin: 16px auto;
     padding: 16px;
     box-sizing: border-box;
     justify-content: center;
+}
+.container:hover{
+    position: relative;
+    bottom: 5px;
 }
 
 .container > .item {
@@ -288,6 +302,22 @@ footer {
     font-weight: bold;
 }
 
+#aboutbtn:hover{
+    background-color: bisque;
+ position:relative;
+ bottom: 5px;
+ color:#3861e8;
+ cursor: pointer;
+ 
+}
+
+#aboutbtn:active{
+    position: relative;
+    bottom: 0;
+}
+
+
+
 #sub:hover{
     background-color: #d4b47bcf;
     color: black;
@@ -303,12 +333,11 @@ footer {
 }
 
 #con{
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    display: block;
-    justify-self: center;
     border: 1px solid black;
-    justify-items: center;
-    margin-top: 1rem;
+    margin: 1rem auto 0;
     min-height: 10rem;
     width: 100%;
     max-width: 30rem;
@@ -362,8 +391,8 @@ footer {
     }
 
     .container {
-        grid-template-columns: repeat(3, minmax(0, 1fr)); /* Reflows dynamically into a 3-column system */
-        max-width: 1200px; 
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 1000px;
         margin: 24px auto; 
     }
 }
@@ -400,15 +429,19 @@ footer {
 }
 
 .pag{
-    text-align: center;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
 }
 
 .pag a{
-    margin-right: 20px;
     color: #ffffff;
     font-size: 30px;
     text-decoration: none;
-    padding: 8px,15px;
+    padding: 8px 15px;
     display: inline-block;
 }
 
