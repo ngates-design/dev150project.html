@@ -24,7 +24,7 @@
 }
 
 body {
-    background-image: url(back.jpg);
+    background-image: url(/images/back.jpg);
     background-size: contain;
     font-family: var(--font-body);
     background-color: var(--bg-main);
