@@ -99,3 +99,60 @@ if (nmaput && welcomeParagraph) {
         welcomeParagraph.textContent = name ? `Welcome ${name} to my page `  : "";
     });
 }
+
+
+
+    // ==========================================
+    // 1. DOM MANIPULATION: Dynamic Task List
+    // ==========================================
+    const taskForm = document.getElementById('task-form');
+    const taskInput = document.getElementById('task-input');
+    const taskList = document.getElementById('task-list');
+    const listStatus = document.getElementById('list-status');
+
+//Handle adding a new item (works via Enter key in input or Space/Enter on button)
+    taskForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const taskText = taskInput.value.trim();
+      if (!taskText) return;
+
+      // Create new DOM elements
+      const li = document.createElement('li');
+      const span = document.createElement('span');
+      span.textContent = taskText;
+
+      const deleteBtn = document.createElement('button');
+      deleteBtn.type = 'button';
+      deleteBtn.className = 'delete-btn';
+      deleteBtn.textContent = 'Delete';
+      // Specific aria-label gives context to keyboard/screen-reader users
+      deleteBtn.setAttribute('aria-label', `Delete ${taskText}`);
+
+      li.appendChild(span);
+      li.appendChild(deleteBtn);
+      taskList.appendChild(li);
+
+      // Announce change and reset input focus
+      listStatus.textContent = `Added task: ${taskText}`;
+      taskInput.value = '';
+      taskInput.focus();
+    });
+
+    // Event delegation for deleting items
+    taskList.addEventListener('click', (event) => {
+      if (event.target.classList.contains('delete-btn')) {
+        const listItem = event.target.closest('li');
+        const taskName = listItem.querySelector('span').textContent;
+        
+        listItem.remove();
+        listStatus.textContent = `Deleted task: ${taskName}`;
+        
+        // Manage focus cleanly so keyboard users aren't dropped back to the top of the page
+        const nextDeleteBtn = taskList.querySelector('.delete-btn');
+        if (nextDeleteBtn) {
+          nextDeleteBtn.focus();
+        } else {
+          taskInput.focus();
+        }
+      }
+    });

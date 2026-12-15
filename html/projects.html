@@ -32,6 +32,32 @@
             <h1 id="main-title">My Projects</h1>
             <p style="text-align: center;">A showcase of my recent work and accomplishments.</p>
 
+<div class="profile-card" id="dommun">
+            <!-- 1. DOM MANIPULATION FEATURE -->
+  <section aria-labelledby="dom-heading">
+    <h2 id="dom-heading"> (DOM Manipulation)</h2>
+    <p>Add or remove items using your keyboard (<kbd>Tab</kbd>, <kbd>Enter</kbd>, or <kbd>Space</kbd>).</p>
+    
+    <form id="task-form">
+      <div class="form-group">
+        <label for="task-input">New Task</label>
+        <input type="text" id="task-input" placeholder="e.g., Review accessibility">
+        <button type="submit">Add Task</button>
+      </div>
+    </form>
+
+    <!-- Live region announces additions/deletions to screen readers -->
+    <div id="list-status" class="sr-only" aria-live="polite"></div>
+
+    <ul id="task-list">
+      <li>
+        <span>Test keyboard navigation</span>
+        <button type="button" class="delete-btn" aria-label="Delete Test keyboard navigation">Delete</button>
+      </li>
+    </ul>
+  </section>
+</div>
+
             <!-- Applied your class selector here so your projects match your layout cards! -->
             <div class="profile-card">
                 <article>
