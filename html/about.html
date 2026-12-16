@@ -26,9 +26,9 @@
     </nav>
 </header>
 
-    
+<main>
     <h1 id="main-title">About &amp; Contact</h1>
-    
+
     <div class="profile-card">
         <h2>Contact Me</h2> 
     </div>
@@ -42,13 +42,11 @@
         </ul>
     </div> 
     <section>
-        
-    </section> 
-    <footer>
         <br>
         <div class="form">
         <h2>FEEL FREE TO REACH OUT</h2>
-        <input type="text" placeholder="Enter your name" id="inputna" aria-label="Enter your name">
+        <label for="inputna">Enter your name</label>
+        <input type="text" placeholder="Your name" id="inputna">
          <p id="inputpar"></p> <br>
         <form class="contact-form">
             <fieldset>
@@ -66,10 +64,13 @@
                 <textarea placeholder="WRITE 5 SKILLS ABOUT YOUR SELF:" id="message" name="message" rows="4" aria-invalid="false" aria-describedby="message-error"></textarea>
                 <span class="form-error" id="message-error" role="alert" hidden></span>
             </fieldset>
-            <button id="aboutbtn" type="submit">Submit</button>
-            <button id="aboutbtn" type="reset">Clear Form</button>
+            <button class="about-button" type="submit">Submit</button>
+            <button class="about-button" type="reset">Clear Form</button>
         </form>
        </div>
+    </section>
+</main>
+    <footer>
         <p>&copy; 2026 NAZIR GATES. All rights reserved.</p>
     </footer>
      <div class="pag">

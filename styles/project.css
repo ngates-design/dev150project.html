@@ -302,7 +302,7 @@ footer {
     font-weight: bold;
 }
 
-#aboutbtn:hover{
+.about-button:hover{
     background-color: bisque;
  position:relative;
  bottom: 5px;
@@ -311,9 +311,21 @@ footer {
  
 }
 
-#aboutbtn:active{
+.about-button:active{
     position: relative;
     bottom: 0;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 
